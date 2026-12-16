@@ -1,0 +1,91 @@
+# Goal: run geofed crawler node process
+# We have installed Docker
+# We might use Docker but first we try without
+
+
+# A-record
+The owner of geofed.nl has created an A-record pointing from:
+amsterdam.noord-holland.geofed.nl
+to:
+The IP address of our VPS 11.22.33.44
+
+We verified this with:
+dig +short amsterdam.noord-holland.geofed.nl
+
+
+# Certificate
+We created:
+/etc/apache2/sites-available/geofed-amsterdam.conf
+
+Content:
+--------------------------------------------------------
+<VirtualHost *:80>
+    ServerName amsterdam.noord-holland.geofed.nl
+    DocumentRoot /var/www/dev/geofed-amsterdam
+
+    <Directory /var/www/dev/geofed-amsterdam>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/geofed-amsterdam_error.log
+    CustomLog ${APACHE_LOG_DIR}/geofed-amsterdam_access.log combined
+</VirtualHost>
+--------------------------------------------------------
+
+Then:
+sudo a2ensite geofed-amsterdam.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+
+Then:
+sudo certbot --apache -d amsterdam.noord-holland.geofed.nl
+This also created another file geofed-amsterdam-le-ssl.conf with a 443 block
+
+
+# DUMMY page to prove connectivity and certificate
+Then we created:
+/var/www/dev/geofed-amsterdam/index.html
+with only one line:
+<h1>Apache is serving amsterdam.noord-holland.geofed.nl</h1>
+sudo chown workuser:www-data /var/www/dev/geofed-amsterdam/index.html
+sudo chmod 644 /var/www/dev/geofed-amsterdam/index.html
+
+
+# Start the geofed process
+mkdir geofed-crawler-setup
+cd geofed-crawler-setup
+create requirements.txt with only entry geofed
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+Run for quick testing:
+geofed serve --data ./data --port 8843
+
+Or run in background:
+nohup geofed serve --data ./data --port 8843 &
+disown
+
+# Further configure
+Check that the following command returns some content
+curl -i http://127.0.0.1:8843/
+
+Then in /etc/apache2/sites-available/geofed-amsterdam-le-ssl.conf
+We added this block (inside the 443 block):
+    ProxyPreserveHost On
+    ProxyPass        / http://127.0.0.1:8843/
+    ProxyPassReverse / http://127.0.0.1:8843/
+
+Then:
+sudo a2enmod proxy proxy_http      # Might give back that it was already enabled
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+
+Then try again url:
+https://amsterdam.noord-holland.geofed.nl/
+refresh
+
+--> We see a webpage
+
