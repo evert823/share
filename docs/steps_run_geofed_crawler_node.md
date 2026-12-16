@@ -2,6 +2,10 @@
 # We have installed Docker
 # We might use Docker but first we try without
 
+# Initial situation
+Ubuntu VPS controlled by us (sudo rights)
+Apache, python, certbot with renewal
+
 
 # A-record
 The owner of geofed.nl has created an A-record pointing from:
