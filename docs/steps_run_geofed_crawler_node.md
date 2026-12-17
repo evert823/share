@@ -93,6 +93,18 @@ refresh
 
 --> We see a webpage
 
+
+# Set environment variables
+Create file ~/geofed-crawler-setup/.env
+Content:
+--------------------------------------------------------
+GEOFED_OVERPASS=https://overpass.geofed.nl/api/interpreter
+GEOFED_OVERPASS_KEY=11aa11aa................
+--------------------------------------------------------
+
+chmod 600 ~/geofed-crawler-setup/.env
+
+
 # Register and use the node
 
 cd ~/geofed-crawler-setup
@@ -104,11 +116,19 @@ geofed admin set-password --data ~/geofed-data
 Inside folder geofed-crawler-setup we create bashfile with name start-geofed.sh
 Content:
 --------------------------------------------------------
+#!/bin/sh
+
+set -a
+. "$HOME/geofed-crawler-setup/.env"
+set +a
+
 geofed serve --port 8843 --data ~/geofed-data \
 --url https://amsterdam.noord-holland.geofed.nl --domain geofed.nl \
 > ~/geofed-crawler-setup/geofed.log 2>&1
 --------------------------------------------------------
 chmod 755 start-geofed.sh
+
+At this point: check if geofed is already running and kill it before starting it again.
 
 So the command to start geofed will be:
 nohup sh start-geofed.sh &
