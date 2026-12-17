@@ -93,3 +93,35 @@ refresh
 
 --> We see a webpage
 
+# Register and use the node
+
+cd ~/geofed-crawler-setup
+source venv/bin/activate
+mkdir -p ~/geofed-data
+geofed admin set-password --data ~/geofed-data
+--> here you type a password which you as admin will use in the web interface
+
+Inside folder geofed-crawler-setup we create bashfile with name start-geofed.sh
+Content:
+--------------------------------------------------------
+geofed serve --port 8843 --data ~/geofed-data \
+--url https://amsterdam.noord-holland.geofed.nl --domain geofed.nl \
+> ~/geofed-crawler-setup/geofed.log 2>&1
+--------------------------------------------------------
+chmod 755 start-geofed.sh
+
+So the command to start geofed will be:
+nohup sh start-geofed.sh &
+disown
+
+After starting this way, check:
+ps -ef | grep geofed
+
+Check url:
+https://amsterdam.noord-holland.geofed.nl/health
+
+Check url:
+https://amsterdam.noord-holland.geofed.nl
+
+Next steps in web interface
+
