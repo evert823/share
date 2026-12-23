@@ -145,3 +145,6 @@ https://amsterdam.noord-holland.geofed.nl
 
 Next steps in web interface
 
+# systemd service
+See /docs/steps_run_systemd_service.md
+See /systemd_service/geofed-crawler.service

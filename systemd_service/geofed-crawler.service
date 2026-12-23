@@ -1,0 +1,16 @@
+[Unit]
+Description=Geofed crawler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=administrator
+WorkingDirectory=/home/administrator/geofed-crawler-setup
+EnvironmentFile=/home/administrator/geofed-crawler-setup/.env
+ExecStart=/home/administrator/geofed-crawler-setup/venv/bin/geofed serve --port 8843 --data /home/administrator/geofed-data --url https://amsterdam.noord-holland.geofed.nl --domain geofed.nl
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
