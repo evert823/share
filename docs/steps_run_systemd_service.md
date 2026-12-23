@@ -22,3 +22,9 @@ The --now parameter ensures immediate start of both processes
 # Monitoring
 sudo systemctl status geofed-crawler
 sudo journalctl -u geofed-crawler -n 100 --no-pager
+
+# stop start restart
+sudo systemctl stop geofed-crawler
+sudo systemctl start geofed-crawler
+#sudo systemctl restart geofed-crawler
+sudo systemctl status geofed-crawler --no-pager
