@@ -8,7 +8,7 @@ Type=simple
 User=administrator
 WorkingDirectory=/home/administrator/geofed-crawler-setup
 EnvironmentFile=/home/administrator/geofed-crawler-setup/.env
-ExecStart=/home/administrator/geofed-crawler-setup/venv/bin/geofed serve --port 8843 --data /home/administrator/geofed-data --url https://amsterdam.noord-holland.geofed.nl --domain geofed.nl
+ExecStart=/home/administrator/geofed-crawler-setup/.venv314/bin/geofed serve --port 8843 --data /home/administrator/geofed-data --url https://amsterdam.noord-holland.geofed.nl --domain geofed.nl
 Restart=on-failure
 RestartSec=5
 

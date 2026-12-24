@@ -61,8 +61,8 @@ sudo chmod 644 /var/www/dev/geofed-amsterdam/index.html
 mkdir geofed-crawler-setup
 cd geofed-crawler-setup
 create requirements.txt with only entry geofed
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv314
+source .venv314/bin/activate
 pip install -r requirements.txt
 
 Run for quick testing:
@@ -108,7 +108,7 @@ chmod 600 ~/geofed-crawler-setup/.env
 # Register and use the node
 
 cd ~/geofed-crawler-setup
-source venv/bin/activate
+source .venv314/bin/activate
 mkdir -p ~/geofed-data
 geofed admin set-password --data ~/geofed-data
 --> here you type a password which you as admin will use in the web interface
