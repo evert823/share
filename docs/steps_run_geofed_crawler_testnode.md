@@ -145,3 +145,17 @@ https://ejktest.geofed.mcs2web.com
 
 Next steps in web interface
 
+# Run from cloned code instead of from pip install
+
+We forked geofed-nl/geofed under user evert823, and then:
+git clone https://github.com/evert823/geofed.git ~/geofed
+
+Then:
+kill the test process if it was running (DO NOT kill the PROD instance!)
+cd ~/geofed-crawler-setup-test
+source .venv314/bin/activate
+pip install -e ~/geofed
+
+start the process
+
+
