@@ -61,7 +61,7 @@ sudo chmod 644 /var/www/dev/geofed-amsterdam/index.html
 mkdir geofed-crawler-setup
 cd geofed-crawler-setup
 create requirements.txt with only entry geofed
-python3 -m venv .venv314
+python3.14 -m venv .venv314
 source .venv314/bin/activate
 pip install -r requirements.txt
 
@@ -77,7 +77,7 @@ Check that the following command returns some content
 curl -i http://127.0.0.1:8843/
 
 Then in /etc/apache2/sites-available/geofed-amsterdam-le-ssl.conf
-We added this block (inside the 443 block):
+We added this block (inside the 443 block UNDER </Directory>):
     ProxyPreserveHost On
     ProxyPass        / http://127.0.0.1:8843/
     ProxyPassReverse / http://127.0.0.1:8843/
